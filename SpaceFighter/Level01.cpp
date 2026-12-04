@@ -47,6 +47,9 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 	// Setup background
 	SetBackground(resourceManager.Load<Texture>("Textures\\SpaceBackground01.png"));
 
+	// Add BGM to level 1
+	AudioSample* BGM = resourceManager.Load<AudioSample>("Audio\\Music\\SpaceJungle.wav");
+	BGM->Play();
 
 	Level::LoadContent(resourceManager);
 }

@@ -43,7 +43,9 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 		pEnemy->Initialize(position, (float)delay);
 		AddGameObject(pEnemy);
 	}
-
+	// add BGM to level 2
+	AudioSample* BGM = resourceManager.Load<AudioSample>("Audio\\Music\\kungfu.wav");
+	BGM->Play();
 
 	Level::LoadContent(resourceManager);
 
