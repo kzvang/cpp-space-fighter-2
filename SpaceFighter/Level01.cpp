@@ -7,7 +7,7 @@
 void Level01::LoadContent(ResourceManager& resourceManager)
 {
 	// Setup enemy ships
-	Texture *pTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShip.png");
+	Texture *pTexture = resourceManager.Load<Texture>("Textures\\enemyship2.png");
 
 	const int COUNT = 21;
 
@@ -46,6 +46,7 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 
 	// Setup background
 	SetBackground(resourceManager.Load<Texture>("Textures\\SpaceBackground01.png"));
+
 
 	Level::LoadContent(resourceManager);
 }

@@ -7,7 +7,7 @@
 void Level02::LoadContent(ResourceManager& resourceManager)
 {
 	// Setup enemy ships
-	Texture* pTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShip.png");
+	Texture* pTexture = resourceManager.Load<Texture>("Textures\\enemyship3.png");
 
 	const int COUNT = 22;
 
@@ -44,6 +44,8 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 		AddGameObject(pEnemy);
 	}
 
+
 	Level::LoadContent(resourceManager);
+
 }
 
