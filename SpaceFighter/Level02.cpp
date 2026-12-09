@@ -12,7 +12,7 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 	Texture* fastPTexture = resourceManager.Load<Texture>("Textures\\DeathMachine.png");
 
 	const int BIOCOUNT = 22;
-	const int FASTCOUNT = 21;
+	const int FASTCOUNT = 11;
 
 	double xPositions[BIOCOUNT] =
 	{
