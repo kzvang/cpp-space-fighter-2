@@ -33,6 +33,10 @@ void PlayerShip::HandleInput(const InputState& input)
 		if (input.IsKeyDown(Key::Right)) direction.X++;
 		if (input.IsKeyDown(Key::Left)) direction.X--;
 
+		//Speeding up and down
+		if (input.IsKeyDown(Key::F)) SetSpeed(GetSpeed() + 20);
+		if (input.IsKeyDown(Key::V)) SetSpeed(GetSpeed() - 20);
+
 		// Normalize the direction
 		if (direction.X != 0 && direction.Y != 0)
 		{
