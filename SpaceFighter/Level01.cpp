@@ -2,16 +2,19 @@
 
 #include "Level01.h"
 #include "BioEnemyShip.h"
+#include "FastEnemyShip.h"
 
 
 void Level01::LoadContent(ResourceManager& resourceManager)
 {
 	// Setup enemy ships
-	Texture *pTexture = resourceManager.Load<Texture>("Textures\\enemyship2.png");
+	Texture *bioPTexture = resourceManager.Load<Texture>("Textures\\enemyship2.png");
+	Texture *fastPTexture = resourceManager.Load<Texture>("Textures\\DeathMachine.png");
 
-	const int COUNT = 21;
+	const int BIOCOUNT = 21;
+	const int FASTCOUNT = 21;
 
-	double xPositions[COUNT] =
+	double bioXPositions[BIOCOUNT] =
 	{
 		0.25, 0.2, 0.3,
 		0.75, 0.8, 0.7,
@@ -20,7 +23,7 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 		0.5, 0.4, 0.6, 0.45, 0.55
 	};
 	
-	double delays[COUNT] =
+	double bioDelays[BIOCOUNT] =
 	{
 		0.0, 0.25, 0.25,
 		3.0, 0.25, 0.25,
@@ -29,18 +32,45 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 		3.5, 0.3, 0.3, 0.3, 0.3
 	};
 
-	float delay = 3.0; // start delay
+
+	double fastXPositions[FASTCOUNT] =
+	{
+		0.25, 0.75, 0.5, 0.4, 0.3, 0.8,
+		0.4, 0.3, 0.25, 0.4, 0.5
+	};
+
+	double fastDelays[FASTCOUNT] =
+	{
+		0.5, 2.1, 0.6, 2.0, 0.75, 0.25,
+		0.75, 3.1, 1.1, 1.0, 0.5
+	};
+	float bioDelay = 3.0; // start bio delay
+	float fastDelay = 3.0; // start fast delay
 	Vector2 position;
 
-	for (int i = 0; i < COUNT; i++)
+	//Setting up the bio ships
+	for (int i = 0; i < BIOCOUNT; i++)
 	{
-		delay += delays[i];
-		position.Set(xPositions[i] * Game::GetScreenWidth(), -pTexture->GetCenter().Y);
+		bioDelay += bioDelays[i];
+		position.Set(bioXPositions[i] * Game::GetScreenWidth(), -bioPTexture->GetCenter().Y);
 
 		BioEnemyShip *pEnemy = new BioEnemyShip();
-		pEnemy->SetTexture(pTexture);
+		pEnemy->SetTexture(bioPTexture);
 		pEnemy->SetCurrentLevel(this);
-		pEnemy->Initialize(position, (float)delay);
+		pEnemy->Initialize(position, (float)bioDelay);
+		AddGameObject(pEnemy);
+	}
+
+	//Setting up the fast ships
+	for (int i = 0; i < FASTCOUNT; i++)
+	{
+		fastDelay += fastDelays[i];
+		position.Set(fastXPositions[i] * Game::GetScreenWidth(), -fastPTexture->GetCenter().Y);
+
+		FastEnemyShip * pEnemy = new FastEnemyShip();
+		pEnemy->SetTexture(fastPTexture);
+		pEnemy->SetCurrentLevel(this);
+		pEnemy->Initialize(position, (float)fastDelay);
 		AddGameObject(pEnemy);
 	}
 

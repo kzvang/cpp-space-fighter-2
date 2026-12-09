@@ -48,7 +48,7 @@ void GameObject::TranslatePosition(const Vector2 &offset)
 
 bool GameObject::IsOnScreen() const
 {
-	if (m_position.Y - GetHalfDimensions().Y >= Game::GetScreenHeight()) return false;
+	if (m_position.Y - GetHalfDimensions().Y >= Game::GetScreenHeight() + 10) return false;
 	if (m_position.Y + GetHalfDimensions().Y <= 0) return false;
 	if (m_position.X - GetHalfDimensions().X >= Game::GetScreenWidth()) return false;
 	if (m_position.X + GetHalfDimensions().X <= 0) return false;
