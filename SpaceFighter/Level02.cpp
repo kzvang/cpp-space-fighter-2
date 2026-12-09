@@ -43,6 +43,10 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 		pEnemy->Initialize(position, (float)delay);
 		AddGameObject(pEnemy);
 	}
+
+	// Setup background
+	SetBackground(resourceManager.Load<Texture>("Textures\\12_kung_fu_panda_by_ujwal_luminos_dc8ugj5-fullview.jpg"));
+
 	// add BGM to level 2
 	AudioSample* BGM = resourceManager.Load<AudioSample>("Audio\\Music\\kungfu.wav");
 	BGM->Play();
